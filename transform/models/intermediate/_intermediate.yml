@@ -16,3 +16,5 @@ models:
           - accepted_values:
               arguments:
                 values: [dev, prod, other]
+  - name: int_hourly_cost_series
+    description: Gap-free hourly series per provider and service category, plus an All services total.

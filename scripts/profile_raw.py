@@ -80,6 +80,14 @@ show("12. Usage rows without a ResourceId", """
   select ProviderName, count(*) from r
   where ResourceId = 'NULL' and lower(ChargeCategory) = 'usage' group by 1""")
 
+show("13. AWS usage rows: billed cost present but effective cost zero, and rounded effective cost", f"""
+  select count(*) filter (where {num('BilledCost')} <> 0) billed_nonzero,
+         count(*) filter (where {num('BilledCost')} <> 0 and {num('EffectiveCost')} = 0) effective_zero,
+         count(*) filter (where {num('EffectiveCost')} <> 0) effective_nonzero,
+         count(*) filter (where {num('EffectiveCost')} <> 0
+                          and {num('EffectiveCost')} = round({num('EffectiveCost')})) effective_whole_dollars
+  from r where ProviderName = 'AWS' and ChargeCategory = 'Usage'""")
+
 show("Totals", f"""
   select round(sum({num('BilledCost')}), 2) billed, round(sum({num('EffectiveCost')}), 2) effective,
          round(sum({num('ListCost')}), 2) list from r""")

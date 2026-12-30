@@ -15,6 +15,14 @@ vars:
   # Analysis month. Two stray March 2024 rows are excluded by this filter (data issue 7).
   analysis_start: "2024-09-01"
   analysis_end: "2024-10-01"
+  # Anomaly detection (Day 3): compare each hour with the previous 72 hours.
+  anomaly_window_hours: 72
+  anomaly_min_history_hours: 48
+  anomaly_z_threshold: 3
+  anomaly_min_excess_usd: 1
+  # Savings: dev compute outside weekday business hours (UTC) is a scheduling candidate.
+  business_hours_start: 8
+  business_hours_end: 20
 
 models:
   cloudpulse:

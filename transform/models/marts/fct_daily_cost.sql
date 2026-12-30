@@ -1,8 +1,9 @@
 -- Daily cost by provider, account, service and charge type for the analysis month.
 -- Credits stay in the data but sit in their own cost_type, so a credit never
 -- hides spend (data issue 3). Both cost measures are kept (data issue 4):
---   effective_cost: amortized cost, used for showback and allocation
---   billed_cost:    invoice cost, used for reconciliation
+--   billed_cost:    invoice cost, the primary measure in this project
+--   effective_cost: amortized cost, kept for reference only, because AWS
+--                   EffectiveCost is zero or rounded on most rows (data issue 13)
 select
     charge_date,
     provider_name,

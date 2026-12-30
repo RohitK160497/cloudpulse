@@ -22,3 +22,18 @@ models:
         data_tests: [not_null]
   - name: rpt_data_quality
     description: One row per data-quality check with rows and cost affected.
+  - name: fct_cost_anomalies
+    description: Every hour of every hourly series with its rolling baseline, z-score and anomaly flag.
+    columns:
+      - name: charge_hour
+        data_tests: [not_null]
+  - name: fct_anomaly_incidents
+    description: Consecutive anomalous hours grouped into incidents, for triage.
+    columns:
+      - name: anomalous_hours
+        data_tests: [not_null]
+  - name: rpt_savings_opportunities
+    description: Prioritised savings and action list, with the method behind each estimate.
+    columns:
+      - name: priority
+        data_tests: [unique, not_null]
