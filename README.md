@@ -1,6 +1,6 @@
 # CloudPulse: cloud cost intelligence on real FOCUS billing data
 
-**Live dashboard:** _link added after deployment_
+**[Open the live dashboard](https://cloudpulse-fazzfu9b2vh2sslnxs29ad.streamlit.app/)**
 
 Data profiled and modelled in dbt with 42 passing checks, cost anomalies detected and tested with planted spikes, a savings list computed from the data, and an interactive Streamlit dashboard.
 

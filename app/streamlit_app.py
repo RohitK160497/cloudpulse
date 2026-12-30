@@ -78,12 +78,12 @@ aws_total = incidents[(incidents["provider_name"] == "AWS") & (incidents["servic
 
 # ---------- KPIs ----------
 k1, k2, k3, k4 = st.columns(4)
-k1.metric("Spend before credits", money(spend))
-k2.metric("Promotional credits", money(credits),
-          help="Kept separate so a credit never hides spend.")
-k3.metric("Spend no team owns", f"{unowned / spend:.0%}" if spend else "n/a",
+k1.metric("Spend", money(spend), help="Billed cost before credits.")
+k2.metric("Credits", money(credits),
+          help="Promotional credits, kept separate so a credit never hides spend.")
+k3.metric("Unowned spend", f"{unowned / spend:.0%}" if spend else "n/a",
           help="Untagged, or tagged without an environment.")
-k4.metric("AWS cost anomalies", f"{len(aws_total)}",
+k4.metric("AWS anomalies", f"{len(aws_total)}",
           help=f"{money(aws_total['excess_cost'].sum())} above the rolling 72-hour baseline, total AWS spend.")
 
 tab_spend, tab_owner, tab_anom, tab_save, tab_health = st.tabs(
