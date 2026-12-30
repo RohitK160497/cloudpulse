@@ -1,0 +1,9 @@
+# dbt looks for profiles.yml in the folder you run it from, so this file
+# keeps CloudPulse separate from RavenStack's profile in ~/.dbt.
+cloudpulse:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ../cloudpulse.duckdb
+      threads: 4

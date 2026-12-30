@@ -1,0 +1,32 @@
+name: cloudpulse
+version: "1.0.0"
+config-version: 2
+
+flags:
+  send_anonymous_usage_stats: false
+profile: cloudpulse
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+
+vars:
+  # Analysis month. Two stray March 2024 rows are excluded by this filter (data issue 7).
+  analysis_start: "2024-09-01"
+  analysis_end: "2024-10-01"
+
+models:
+  cloudpulse:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: table
+    marts:
+      +materialized: table
+seeds:
+  cloudpulse:
+    tag_key_map:
+      +column_types: {raw_key: varchar, standard_key: varchar}
+    environment_value_map:
+      +column_types: {raw_value: varchar, standard_value: varchar}

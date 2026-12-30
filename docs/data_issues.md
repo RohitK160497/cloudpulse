@@ -13,10 +13,10 @@ Every count below comes from `scripts/profile_raw.py` and can be re-run.
 | 6 | 37 Oracle charges from 21:00–23:00 on 30 September are assigned to the **October** billing period. Most likely a time-zone offset between the charge timestamp and the billing calendar. | 37 | Charges are dated by `ChargePeriodStart`; a test lists charges outside their billing period, with this known case documented. |
 | 7 | Two Google Cloud rows dated March 2024, six months before everything else. | 2 | Excluded from September analysis by a documented date filter; kept in staging. |
 | 8 | 31% of rows have no tags at all (31,270 of 94,351 AWS rows). | 31,342 | Reported as an "Untagged" bucket with its own cost, which is itself a FinOps KPI (tagging coverage). |
-| 9 | Tag keys are inconsistent: `environment` (63,764 rows) vs `env` (3,796); `org` (3,871) vs `" org"` with a leading space (1,294); `business_unit` vs `CostCenter`. | ~12,000 | A tag-mapping seed maps each raw key to one standard key (`environment`, `org`, `business_unit`). Keys are trimmed and lower-cased. |
+| 9 | Tag keys are inconsistent: `environment` (63,764 rows) vs `env` (3,796), `Environment` and `ENV`; `org` vs `" org"` with a leading space (1,294); `CostCenter` vs `Cost department`. Environment **values** vary too: `dev`, `Dev`, `Development`, `DevTest`, `prod`, `Production`, plus a stray `trey`. | ~12,000 | Two seeds: `tag_key_map` maps each trimmed, lower-cased key to one standard key, and `environment_value_map` maps values to `dev` or `prod`. Unmapped values show as `other` instead of disappearing. |
 | 10 | 32,301 rows (32%) have both `BilledCost` and `EffectiveCost` equal to zero, e.g. free-tier and fully covered usage. | 32,301 | Kept for usage counts, excluded from cost rankings. |
 | 11 | Mixed time grains: AWS and Oracle charges are hourly, Microsoft charges are daily (all 4,964 rows), and 59 AWS rows are daily. | 5,023 | Hourly anomaly detection uses hourly providers only; daily views use all providers. |
-| 12 | 8,162 AWS **usage** rows have no `ResourceId`, so their cost can't be traced to a resource. | 8,162 | Grouped as "No resource ID" in resource-level views; counted in a coverage KPI. |
+| 12 | 8,162 AWS **usage** rows (8,164 after the two lower-case Google `usage` rows are normalised) have no `ResourceId`, so their cost can't be traced to a resource. | 8,162 | Grouped as "No resource ID" in resource-level views; counted in a coverage KPI. |
 
 ## Known limits of this dataset
 

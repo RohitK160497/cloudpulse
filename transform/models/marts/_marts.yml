@@ -1,0 +1,24 @@
+version: 2
+models:
+  - name: fct_daily_cost
+    description: Daily cost by provider, account, service and charge category, analysis month only.
+    columns:
+      - name: charge_date
+        data_tests: [not_null]
+      - name: cost_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [Spend, Credit]
+  - name: fct_cost_allocation
+    description: Showback by environment and application. Credits excluded; untagged spend is its own bucket.
+    columns:
+      - name: environment
+        data_tests: [not_null]
+  - name: fct_hourly_cost
+    description: Hourly spend for hourly-billed providers, credits excluded. Input to anomaly detection.
+    columns:
+      - name: charge_hour
+        data_tests: [not_null]
+  - name: rpt_data_quality
+    description: One row per data-quality check with rows and cost affected.

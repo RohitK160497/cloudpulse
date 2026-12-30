@@ -1,0 +1,32 @@
+version: 2
+models:
+  - name: stg_focus__charges
+    description: One row per FOCUS charge, typed and normalised. No rows are removed.
+    columns:
+      - name: charge_id
+        data_tests: [unique, not_null]
+      - name: provider_name
+        data_tests: [not_null]
+      - name: charge_period_start
+        data_tests: [not_null]
+      - name: charge_category
+        description: FOCUS 1.0 ChargeCategory, casing normalised.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [Usage, Purchase, Tax, Credit, Adjustment]
+      - name: charge_frequency
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [Usage-Based, One-Time, Recurring]
+      - name: pricing_category
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [Standard, Dynamic, Committed, Other]
+      - name: billed_cost
+        data_tests: [not_null]
+      - name: effective_cost
+        data_tests: [not_null]
