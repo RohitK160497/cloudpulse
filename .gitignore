@@ -1,0 +1,10 @@
+# local database and dbt build output
+*.duckdb
+*.duckdb.wal
+target/
+dbt_packages/
+logs/
+.venv/
+venv/
+__pycache__/
+.env
